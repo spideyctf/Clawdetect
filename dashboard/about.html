@@ -1,0 +1,349 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About ClawDetect</title>
+<style>
+  :root {
+    --bg-1: #070c14;
+    --bg-2: #0f1b2a;
+    --surface: rgba(15, 23, 36, 0.7);
+    --surface-strong: rgba(16, 28, 44, 0.92);
+    --border: rgba(99, 179, 237, 0.2);
+    --text: #dce6f6;
+    --muted: #9eb2cf;
+    --brand: #45c4ff;
+    --accent: #8dfccf;
+    --warn: #ffc76e;
+    --danger: #ff7f90;
+    --radius: 14px;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: "Segoe UI Variable", "Bahnschrift", "Trebuchet MS", sans-serif;
+    background:
+      radial-gradient(1200px 700px at 12% -10%, rgba(69, 196, 255, 0.16), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(141, 252, 207, 0.14), transparent 58%),
+      linear-gradient(160deg, var(--bg-1), var(--bg-2));
+    overflow-x: hidden;
+  }
+
+  .aurora {
+    position: fixed;
+    inset: -20% -20% auto;
+    height: 420px;
+    pointer-events: none;
+    background:
+      radial-gradient(closest-side, rgba(69, 196, 255, 0.2), transparent 72%) 10% 30%/32% 90% no-repeat,
+      radial-gradient(closest-side, rgba(141, 252, 207, 0.16), transparent 72%) 70% 20%/34% 85% no-repeat,
+      radial-gradient(closest-side, rgba(255, 199, 110, 0.12), transparent 76%) 90% 30%/22% 65% no-repeat;
+    filter: blur(34px);
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift {
+    from { transform: translateY(-8px) translateX(-12px) scale(1); }
+    to { transform: translateY(10px) translateX(16px) scale(1.08); }
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px 44px;
+  }
+
+  .topbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+  }
+
+  .brand {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    letter-spacing: 0.04em;
+    color: var(--brand);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .button {
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(54, 77, 109, 0.65), rgba(30, 46, 68, 0.82));
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+  }
+
+  .button:hover {
+    transform: translateY(-2px);
+    border-color: rgba(69, 196, 255, 0.45);
+    box-shadow: 0 8px 25px rgba(24, 168, 255, 0.22);
+  }
+
+  .hero {
+    background: linear-gradient(145deg, rgba(24, 39, 61, 0.88), rgba(17, 29, 46, 0.9));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+    animation: reveal 650ms ease both;
+  }
+
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 5vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #eff8ff;
+  }
+
+  .lead {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.62;
+    max-width: 760px;
+  }
+
+  .pill-row {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 6px 11px;
+    border: 1px solid transparent;
+  }
+
+  .pill.monitor { background: rgba(69, 196, 255, 0.1); color: var(--brand); border-color: rgba(69, 196, 255, 0.35); }
+  .pill.readonly { background: rgba(141, 252, 207, 0.1); color: var(--accent); border-color: rgba(141, 252, 207, 0.35); }
+  .pill.alert { background: rgba(255, 199, 110, 0.1); color: var(--warn); border-color: rgba(255, 199, 110, 0.35); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    backdrop-filter: blur(5px);
+    animation: reveal 650ms ease both;
+  }
+
+  .card:nth-child(2) { animation-delay: 120ms; }
+  .card:nth-child(3) { animation-delay: 220ms; }
+  .card:nth-child(4) { animation-delay: 320ms; }
+  .card:nth-child(5) { animation-delay: 420ms; }
+  .card:nth-child(6) { animation-delay: 520ms; }
+
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: #f3f9ff;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 14px;
+  }
+
+  .card strong { color: #e9f3ff; }
+
+  .card ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: var(--muted);
+    line-height: 1.65;
+    font-size: 14px;
+  }
+
+  .cta {
+    margin-top: 22px;
+    background: linear-gradient(180deg, rgba(13, 24, 40, 0.95), rgba(9, 17, 30, 0.95));
+    border: 1px solid rgba(141, 252, 207, 0.28);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .cta p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 14px;
+  }
+
+  .button.primary {
+    background: linear-gradient(180deg, rgba(51, 180, 244, 0.95), rgba(31, 138, 211, 0.95));
+    border-color: rgba(69, 196, 255, 0.7);
+    color: #011423;
+  }
+
+  .button.primary:hover {
+    box-shadow: 0 10px 28px rgba(69, 196, 255, 0.32);
+  }
+
+  .danger-note {
+    border-left: 3px solid var(--danger);
+    padding-left: 10px;
+    margin-top: 10px;
+    color: #ffb6c0;
+    font-size: 13px;
+  }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 650px) {
+    .topbar { flex-direction: column; align-items: flex-start; }
+    .hero { padding: 22px 18px; }
+    .grid { grid-template-columns: 1fr; }
+    .cta { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        ClawDetect
+      </div>
+      <a href="/dashboard" class="button">Open Dashboard</a>
+    </header>
+
+    <section class="hero">
+      <h1>What this dashboard is actually watching</h1>
+      <p class="lead">
+        ClawDetect is a visual command center for OpenClaw health checks. It reads scan logs, turns them into actionable status cards, and highlights where your environment needs attention. The UI is read-only by design, so it is safe to share with operators who should observe but not execute commands.
+      </p>
+      <div class="pill-row">
+        <span class="pill monitor">Live Monitor</span>
+        <span class="pill readonly">Read Only Mode</span>
+        <span class="pill alert">Risk Focused</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Scan Summary</h2>
+        <p>Shows the current balance of <strong>Clean</strong>, <strong>Warning</strong>, and <strong>Critical</strong> findings using visual indicators so trends are easy to spot quickly.</p>
+      </article>
+
+      <article class="card">
+        <h2>Security Checks</h2>
+        <p>Each check card maps to a specific detection script and includes details from the latest run.</p>
+        <ul>
+          <li>Filter by severity to focus incident response.</li>
+          <li>Track exact check numbers for remediation scripts.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Threat and IOC Coverage</h2>
+        <p>Displays IOC database signal counts and threat feed coverage, helping validate whether your detection data is fresh enough to trust.</p>
+      </article>
+
+      <article class="card">
+        <h2>Operational Timeline</h2>
+        <p>Scan history and cron status reveal schedule drift, scan stability, and whether automation jobs are running as expected.</p>
+      </article>
+
+      <article class="card">
+        <h2>Config and Skill Insights</h2>
+        <p>Audits key local config state and installed skills, useful when troubleshooting mismatched behavior between environments.</p>
+      </article>
+
+      <article class="card">
+        <h2>Read-only Safety</h2>
+        <p>The dashboard does not run scans or remediation actions directly.</p>
+        <p class="danger-note">Use the CLI scripts for active changes. The web UI is intentionally a safe observer.</p>
+      </article>
+    </section>
+
+    <section class="cta">
+      <p>
+        Ready to inspect your latest run? Jump to the dashboard to review current findings, filter critical checks, and inspect history.
+      </p>
+      <a href="/dashboard" class="button primary">Go To Dashboard</a>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h2>Connection Troubleshooting</h2>
+      <p>If this page opens but the dashboard does not load live values, use this quick checklist.</p>
+      <ul>
+        <li>Verify server process: <strong>node dashboard/server.js</strong></li>
+        <li>Test API directly: <strong>http://127.0.0.1:18800/api/overview</strong></li>
+        <li>Hard refresh the dashboard page to bypass stale browser cache.</li>
+      </ul>
+      <p class="danger-note" id="healthNote">Checking API health...</p>
+    </section>
+  </main>
+
+  <script>
+    (async () => {
+      const note = document.getElementById('healthNote');
+      try {
+        const r = await fetch('/api/overview', { cache: 'no-store' });
+        if (r.ok) {
+          note.textContent = 'API health check passed: /api/overview is reachable.';
+          note.style.color = '#8dfccf';
+          note.style.borderLeftColor = '#8dfccf';
+        } else {
+          note.textContent = `API returned HTTP ${r.status}.`;
+        }
+      } catch (e) {
+        note.textContent = `API unreachable: ${e.message}. Restart server with node dashboard/server.js`;
+      }
+    })();
+  </script>
+</body>
+</html>
+
+

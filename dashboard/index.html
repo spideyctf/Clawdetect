@@ -1,0 +1,83 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClawDetect v2</title>
+  <link rel="stylesheet" href="/assets/css/theme.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5fb9ff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div>
+          <h1>ClawDetect</h1>
+          <p>OpenClaw hardening and threat visibility</p>
+        </div>
+      </div>
+      <div class="actions">
+        <span class="pill">v2 dashboard</span>
+        <span class="pill">read-only</span>
+        <a class="btn" href="/about">How It Works</a>
+        <button class="btn" onclick="refreshDashboard()">Refresh</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <article class="panel">
+        <h2>Live Posture</h2>
+        <div class="row"><span>Last update</span><span id="lastUpdated" class="mono">loading</span></div>
+        <div class="row"><span>Overall risk</span><span id="overallRisk" class="tag-info">loading</span></div>
+        <div class="kpis">
+          <div class="kpi"><div class="label">Skills</div><div class="value" id="kpiSkills">-</div></div>
+          <div class="kpi"><div class="label">Critical</div><div class="value tag-bad" id="kpiCritical">-</div></div>
+          <div class="kpi"><div class="label">Warnings</div><div class="value tag-warn" id="kpiWarnings">-</div></div>
+          <div class="kpi"><div class="label">Clean</div><div class="value tag-ok" id="kpiClean">-</div></div>
+        </div>
+      </article>
+      <article class="panel">
+        <h3>Last Scan Snapshot</h3>
+        <div class="list" id="scanRows"></div>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h3>Gateway</h3>
+        <div class="list" id="gatewayRows"></div>
+      </article>
+      <article class="panel">
+        <h3>Environment</h3>
+        <div class="list" id="envRows"></div>
+      </article>
+      <article class="panel">
+        <h3>Installed Skills</h3>
+        <div class="list" id="skillsRows"></div>
+      </article>
+      <article class="panel">
+        <h3>IOC Database</h3>
+        <div class="list" id="iocRows"></div>
+      </article>
+    </section>
+
+    <section class="panel" style="margin-top: 14px;">
+      <h3>Top Findings</h3>
+      <div id="checks" class="checks"></div>
+    </section>
+
+    <section class="panel" style="margin-top: 14px;">
+      <h3>Recent Scan History</h3>
+      <div id="history" class="mono">loading</div>
+    </section>
+
+    <footer class="footer">
+      Dashboard is view-only. Run scripts for actions: ./scripts/scan.sh, ./scripts/remediate.sh, ./scripts/network-check.sh
+    </footer>
+  </main>
+
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>
+
+
